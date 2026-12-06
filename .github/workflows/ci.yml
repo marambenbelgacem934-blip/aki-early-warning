@@ -1,0 +1,13 @@
+name: ci
+on: [pull_request, push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: python scripts/01_generate_synthetic_data.py --n-patients 300
+      - run: python scripts/02_train_and_evaluate.py

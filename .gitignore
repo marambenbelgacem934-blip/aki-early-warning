@@ -1,0 +1,17 @@
+# NEVER commit real patient data (MIMIC-IV / HiRID) or anything derived from it.
+# The data use agreements forbid sharing it.
+data/*
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/synthetic_sample.csv
+# prediction files may contain patient-level rows
+outputs/predictions_*.csv
+*.parquet
+*.pkl
+*.joblib
+.env
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
